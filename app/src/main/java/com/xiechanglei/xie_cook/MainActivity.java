@@ -20,6 +20,8 @@ import com.xiechanglei.xie_cook.ui.HomeFragment;
 import com.xiechanglei.xie_cook.ui.RecipesFragment;
 import com.xiechanglei.xie_cook.ui.ShoppingFragment;
 import com.xiechanglei.xie_cook.ui.StockFragment;
+import com.xiechanglei.xie_cook.util.DonatePrompt;
+import com.xiechanglei.xie_cook.util.HeartBurst;
 import com.xiechanglei.xie_cook.util.NamePrompt;
 import com.xiechanglei.xie_cook.util.PrivacyPolicy;
 import com.xiechanglei.xie_cook.util.Ui;
@@ -49,6 +51,11 @@ public class MainActivity extends AppCompatActivity {
         bottomNav = findViewById(R.id.bottomNav);
         Ui.applyBottomInset(bottomNav);
         bottomNav.setOnItemSelectedListener(item -> {
+            if (item.getItemId() == R.id.nav_donate) {
+                // 打赏不切换页面，弹窗展示赞赏码，保存后比心动画
+                DonatePrompt.show(this, () -> HeartBurst.play(this));
+                return false;
+            }
             showTab(item.getItemId());
             return true;
         });

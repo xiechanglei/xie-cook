@@ -19,8 +19,8 @@ android {
         applicationId = "com.xiechanglei.xie_cook"
         minSdk = 29
         targetSdk = 37
-        versionCode = 7
-        versionName = "1.6"
+        versionCode = 9
+        versionName = "1.8"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
