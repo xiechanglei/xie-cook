@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="64dp"
+    android:layout_height="64dp"
+    android:layout_marginEnd="8dp">
+
+    <ImageView
+        android:id="@+id/ivCookThumb"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@drawable/bg_thumb"
+        android:clipToOutline="true"
+        android:contentDescription="步骤缩略图"
+        android:scaleType="centerCrop"/>
+
+    <TextView
+        android:id="@+id/tvCookThumbPlay"
+        android:layout_width="22dp"
+        android:layout_height="22dp"
+        android:layout_gravity="center"
+        android:background="@drawable/bg_circle_dark"
+        android:gravity="center"
+        android:text="▶"
+        android:textColor="@color/white"
+        android:textSize="9sp"
+        android:visibility="gone"/>
+</FrameLayout>
