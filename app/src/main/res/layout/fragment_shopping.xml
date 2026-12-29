@@ -99,13 +99,12 @@
 
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/btnQuickAdd"
+                style="@style/XieButton"
                 android:layout_width="wrap_content"
                 android:layout_height="54dp"
                 android:layout_marginStart="8dp"
-                android:insetTop="0dp"
-                android:insetBottom="0dp"
-                android:paddingLeft="14dp"
-                android:paddingRight="14dp"
+                android:paddingLeft="16dp"
+                android:paddingRight="16dp"
                 android:text="添加"
                 android:textSize="14sp"
                 app:cornerRadius="16dp"/>
@@ -120,7 +119,7 @@
             android:layout_marginTop="12dp"
             android:clickable="true"
             android:focusable="true"
-            app:cardBackgroundColor="@color/green_light"
+            app:cardBackgroundColor="@color/surface"
             app:cardCornerRadius="20dp"
             app:strokeColor="@color/green_soft">
 
@@ -185,25 +184,22 @@
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnMoveToStock"
-            style="@style/Widget.Material3.Button.TonalButton"
+            style="@style/XieButtonTonal"
             android:layout_width="0dp"
             android:layout_height="42dp"
             android:layout_weight="1"
-            android:insetTop="0dp"
-            android:insetBottom="0dp"
             android:text="已购入库 🧺"
             android:textSize="13sp"
             app:cornerRadius="21dp"/>
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnClearChecked"
-            style="@style/Widget.Material3.Button.OutlinedButton"
+            style="@style/XieButtonOutlined"
             android:layout_width="wrap_content"
             android:layout_height="42dp"
             android:layout_marginStart="8dp"
-            android:insetTop="0dp"
-            android:insetBottom="0dp"
             android:text="清空已购"
+            android:textColor="@color/text_secondary"
             android:textSize="13sp"
             app:cornerRadius="21dp"
             app:strokeColor="@color/stroke"/>

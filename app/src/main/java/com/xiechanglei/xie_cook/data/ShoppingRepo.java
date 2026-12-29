@@ -8,6 +8,7 @@ import android.database.sqlite.SQLiteDatabase;
 import com.xiechanglei.xie_cook.model.DictItem;
 import com.xiechanglei.xie_cook.model.ShoppingItem;
 import com.xiechanglei.xie_cook.model.StockItem;
+import com.xiechanglei.xie_cook.util.DateUtil;
 import com.xiechanglei.xie_cook.util.Units;
 
 import java.util.ArrayList;
@@ -102,41 +103,77 @@ public class ShoppingRepo {
         int moved = 0;
         for (ShoppingItem s : items) {
             if (!s.checked) continue;
-            DictItem d = DictRepo.find(ctx, s.name);
-            StockItem st = new StockItem();
-            st.name = d != null ? d.name : s.name;
-            st.kind = (d != null ? "调味料".equals(d.category) : "调味料".equals(s.category))
-                    ? StockItem.KIND_SEASONING : StockItem.KIND_INGREDIENT;
-            st.emoji = d != null ? d.emoji : (s.emoji.isEmpty() || s.emoji.equals("🛒") ? "🍽️" : s.emoji);
-            st.category = d != null ? d.category : (s.category.isEmpty() ? "其他" : s.category);
-            st.storage = d != null ? d.storage : "冷藏";
-            st.shelfDays = d != null ? d.shelfDays : 7;
-            st.nutrients = d != null ? d.nutrientText() : "";
-            Units.Parsed p = Units.parse(s.amount);
-            if (p.value > 0) {
-                st.amount = p.value;
-                st.unit = p.unit.isEmpty() ? (d != null ? d.unit : "份") : p.unit;
-            } else {
-                st.amount = 1;
-                st.unit = d != null ? d.unit : (s.amount.isEmpty() ? "份" : s.amount);
-            }
-            st.purchaseDate = System.currentTimeMillis();
-            StockRepo.save(ctx, st);
-            // 没有词典记录的自定义食材沉淀进用户词典，下次自动带入储藏方式
-            if (d == null) {
-                DictItem nd = new DictItem();
-                nd.name = s.name;
-                nd.emoji = st.emoji;
-                nd.category = st.category;
-                nd.unit = st.unit;
-                nd.storage = st.storage;
-                nd.shelfDays = st.shelfDays;
-                DictRepo.saveUser(ctx, nd);
-            }
-            delete(ctx, s.id);
-            moved++;
+            if (moveToStock(ctx, s) != null) moved++;
         }
         return moved;
+    }
+
+    /**
+     * 单个采购项直接入库为储备，并从采购清单中移除。
+     * 批次规则：同一天内同名同单位再次入库会并到同一批次累加数量；
+     * 不同日期则新建一条储备批次，各自保留自己的购买日期与保质期，到期提醒不会互相干扰。
+     * 返回本次入库对应的储备条目（失败返回 null）。
+     */
+    public static StockItem moveToStock(Context ctx, ShoppingItem s) {
+        if (ctx == null || s == null) return null;
+        DictItem d = DictRepo.find(ctx, s.name);
+        StockItem st = new StockItem();
+        st.name = d != null ? d.name : s.name;
+        st.kind = (d != null ? "调味料".equals(d.category) : "调味料".equals(s.category))
+                ? StockItem.KIND_SEASONING : StockItem.KIND_INGREDIENT;
+        st.emoji = d != null ? d.emoji : (s.emoji.isEmpty() || s.emoji.equals("🛒") ? "🍽️" : s.emoji);
+        st.category = d != null ? d.category : (s.category.isEmpty() ? "其他" : s.category);
+        st.storage = d != null ? d.storage : "冷藏";
+        st.shelfDays = d != null ? d.shelfDays : 7;
+        st.nutrients = d != null ? d.nutrientText() : "";
+        Units.Parsed p = Units.parse(s.amount);
+        if (p.value > 0) {
+            st.amount = p.value;
+            st.unit = p.unit.isEmpty() ? (d != null ? d.unit : "份") : p.unit;
+        } else {
+            st.amount = 1;
+            st.unit = d != null ? d.unit : (s.amount.isEmpty() ? "份" : s.amount);
+        }
+        st.purchaseDate = System.currentTimeMillis();
+        // 没有词典记录的自定义食材沉淀进用户词典，下次自动带入储藏方式
+        if (d == null) {
+            DictItem nd = new DictItem();
+            nd.name = s.name;
+            nd.emoji = st.emoji;
+            nd.category = st.category;
+            nd.unit = st.unit;
+            nd.storage = st.storage;
+            nd.shelfDays = st.shelfDays;
+            DictRepo.saveUser(ctx, nd);
+        }
+        StockItem exist = findSameDayBatch(ctx, st);
+        StockItem result;
+        if (exist != null) {
+            // 同一天同一批：累加数量，保留该批次原有的购买日期与保质期
+            exist.amount += st.amount;
+            if (exist.nutrients.isEmpty()) exist.nutrients = st.nutrients;
+            if (exist.storage.isEmpty()) exist.storage = st.storage;
+            StockRepo.save(ctx, exist);
+            result = exist;
+        } else {
+            // 跨天或首次入库：独立成批，保留新的购买日期与词典保质期
+            StockRepo.save(ctx, st);
+            result = st;
+        }
+        delete(ctx, s.id);
+        return result;
+    }
+
+    /** 在储备里找同一天、同名、同单位的那一批（单位不同或日期不同都不合并） */
+    private static StockItem findSameDayBatch(Context ctx, StockItem incoming) {
+        String targetName = DictRepo.canonical(incoming.name);
+        String targetUnit = Units.normUnit(incoming.unit);
+        for (StockItem s : StockRepo.list(ctx, incoming.kind)) {
+            if (!DictRepo.canonical(s.name).equals(targetName)) continue;
+            if (!Units.normUnit(s.unit).equals(targetUnit)) continue;
+            if (DateUtil.sameDay(s.purchaseDate, incoming.purchaseDate)) return s;
+        }
+        return null;
     }
 
     private static String safe(String s) {

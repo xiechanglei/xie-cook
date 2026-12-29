@@ -110,12 +110,21 @@
 
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/btnPickNewRecipe"
+                style="@style/XieButton"
                 android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
+                android:layout_height="44dp"
                 android:layout_marginTop="16dp"
-                android:text="去写菜谱"/>
+                android:paddingLeft="20dp"
+                android:paddingRight="20dp"
+                android:text="去写菜谱"
+                android:textSize="14sp"/>
         </LinearLayout>
     </FrameLayout>
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:background="@color/divider"/>
 
     <LinearLayout
         android:layout_width="match_parent"
@@ -139,12 +148,14 @@
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnGenerate"
+            style="@style/XieButton"
             android:layout_width="wrap_content"
             android:layout_height="48dp"
-            android:insetTop="0dp"
-            android:insetBottom="0dp"
             android:enabled="false"
+            android:paddingLeft="18dp"
+            android:paddingRight="18dp"
             android:text="生成采购清单"
+            android:textSize="14sp"
             app:cornerRadius="24dp"/>
     </LinearLayout>
 </LinearLayout>

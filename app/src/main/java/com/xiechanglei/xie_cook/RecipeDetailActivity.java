@@ -218,7 +218,7 @@ public class RecipeDetailActivity extends AppCompatActivity {
         if (recipe.steps.isEmpty()) {
             TextView empty = new TextView(this);
             empty.setText("这道菜还没有记录步骤");
-            empty.setTextColor(0xFF7C8B82);
+            empty.setTextColor(0xFF6B7A73);
             empty.setTextSize(13);
             llSteps.addView(empty);
         } else {
@@ -279,20 +279,20 @@ public class RecipeDetailActivity extends AppCompatActivity {
         StockItem si = Recommender.findBest(stock, line.name, kind);
         if (si == null) {
             status.setText("缺");
-            Ui.tintBg(status, 0xFFFFF3E0);
-            status.setTextColor(0xFFA86400);
+            Ui.tintBg(status, 0xFFFEF3C7);
+            status.setTextColor(0xFF92400E);
         } else {
             DictItem d = DictRepo.find(this, line.name);
             double req = Units.textToGrams(line.amount, d);
             double have = Units.toGrams(si.amount, si.unit, d);
             if (req > 0 && have > 0 && have + 0.001 < req) {
                 status.setText("不够");
-                Ui.tintBg(status, 0xFFFFF3E0);
-                status.setTextColor(0xFFA86400);
+                Ui.tintBg(status, 0xFFFEF3C7);
+                status.setTextColor(0xFF92400E);
             } else {
                 status.setText("有");
-                Ui.tintBg(status, 0xFFE6F4EC);
-                status.setTextColor(0xFF1F7A50);
+                Ui.tintBg(status, 0xFFD9F7E8);
+                status.setTextColor(0xFF065F3C);
             }
         }
     }

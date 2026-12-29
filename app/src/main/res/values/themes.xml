@@ -13,9 +13,9 @@
         <item name="colorOnTertiary">@color/white</item>
         <item name="colorSurface">@color/surface</item>
         <item name="colorOnSurface">@color/text_primary</item>
-        <item name="colorSurfaceVariant">#F4EFE6</item>
+        <item name="colorSurfaceVariant">@color/surface_variant</item>
         <item name="colorOnSurfaceVariant">@color/text_secondary</item>
-        <item name="colorOutline">#DCD5C8</item>
+        <item name="colorOutline">@color/stroke</item>
         <item name="colorError">@color/red</item>
         <item name="android:colorBackground">@color/cream</item>
         <item name="android:windowBackground">@color/cream</item>
@@ -45,25 +45,70 @@
         <item name="android:background">@drawable/bg_sheet</item>
     </style>
 
+    <!-- 卡片：20dp 圆角 + 1dp 细描边 + 0 阴影，对齐 XieMedia AppCard -->
     <style name="XieCard" parent="Widget.Material3.CardView.Elevated">
         <item name="cardCornerRadius">20dp</item>
         <item name="cardElevation">0dp</item>
         <item name="strokeColor">@color/stroke</item>
         <item name="strokeWidth">1dp</item>
         <item name="cardBackgroundColor">@color/surface</item>
-        <item name="rippleColor">#142E9E6B</item>
+        <item name="rippleColor">#1412B76A</item>
     </style>
 
+    <!-- 输入框：16dp 圆角，未聚焦灰绿描边，聚焦绿色描边 -->
     <style name="XieInput" parent="Widget.Material3.TextInputLayout.OutlinedBox">
         <item name="boxCornerRadiusTopStart">16dp</item>
         <item name="boxCornerRadiusTopEnd">16dp</item>
         <item name="boxCornerRadiusBottomStart">16dp</item>
         <item name="boxCornerRadiusBottomEnd">16dp</item>
-        <item name="boxStrokeColor">@color/green</item>
+        <item name="boxStrokeColor">@color/input_stroke</item>
         <item name="boxStrokeWidth">1dp</item>
         <item name="boxStrokeWidthFocused">2dp</item>
         <item name="hintTextColor">@color/green</item>
         <item name="boxBackgroundColor">@color/white</item>
+    </style>
+
+    <!-- 主按钮：18dp 圆角、绿底白字、无阴影 -->
+    <style name="XieButton" parent="Widget.Material3.Button">
+        <item name="cornerRadius">18dp</item>
+        <item name="backgroundTint">@color/green</item>
+        <item name="android:textColor">@color/white</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:insetTop">0dp</item>
+        <item name="android:insetBottom">0dp</item>
+        <item name="elevation">0dp</item>
+    </style>
+
+    <!-- 次级按钮：浅绿底深绿字 -->
+    <style name="XieButtonTonal" parent="Widget.Material3.Button.TonalButton">
+        <item name="cornerRadius">18dp</item>
+        <item name="backgroundTint">@color/green_light</item>
+        <item name="android:textColor">@color/green_dark</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:insetTop">0dp</item>
+        <item name="android:insetBottom">0dp</item>
+        <item name="elevation">0dp</item>
+    </style>
+
+    <!-- 描边按钮：白底绿描边 -->
+    <style name="XieButtonOutlined" parent="Widget.Material3.Button.OutlinedButton">
+        <item name="cornerRadius">18dp</item>
+        <item name="backgroundTint">@color/surface</item>
+        <item name="strokeColor">@color/green_soft</item>
+        <item name="android:textColor">@color/green_dark</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:insetTop">0dp</item>
+        <item name="android:insetBottom">0dp</item>
+        <item name="elevation">0dp</item>
+    </style>
+
+    <!-- 悬浮按钮：20dp 圆角绿底 -->
+    <style name="XieFab" parent="Widget.Material3.ExtendedFloatingActionButton.Primary">
+        <item name="cornerRadius">20dp</item>
+        <item name="backgroundTint">@color/green</item>
+        <item name="android:textColor">@color/white</item>
+        <item name="iconTint">@color/white</item>
+        <item name="elevation">2dp</item>
     </style>
 
     <style name="SectionTitle">
@@ -96,6 +141,12 @@
 
     <style name="XieNavIndicator" parent="Widget.Material3.BottomNavigationView.ActiveIndicator">
         <item name="android:color">@color/green_light</item>
+        <item name="shapeAppearance">@style/XieNavIndicatorShape</item>
+    </style>
+
+    <style name="XieNavIndicatorShape" parent="">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">50%</item>
     </style>
 
     <style name="XieTopBar">

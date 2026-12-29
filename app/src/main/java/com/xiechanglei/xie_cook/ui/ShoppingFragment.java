@@ -7,11 +7,13 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.view.inputmethod.EditorInfo;
 import android.widget.EditText;
+import android.widget.ScrollView;
 import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
+import androidx.appcompat.app.AlertDialog;
 import androidx.fragment.app.Fragment;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
@@ -26,6 +28,8 @@ import com.xiechanglei.xie_cook.data.DictRepo;
 import com.xiechanglei.xie_cook.data.ShoppingRepo;
 import com.xiechanglei.xie_cook.model.DictItem;
 import com.xiechanglei.xie_cook.model.ShoppingItem;
+import com.xiechanglei.xie_cook.model.StockItem;
+import com.xiechanglei.xie_cook.util.Anim;
 import com.xiechanglei.xie_cook.util.Ui;
 
 import java.util.List;
@@ -98,6 +102,11 @@ public class ShoppingFragment extends Fragment {
                 load();
                 refreshBadge();
             }
+
+            @Override
+            public void onStockIn(ShoppingItem item) {
+                askStockIn(item);
+            }
         });
     }
 
@@ -136,6 +145,53 @@ public class ShoppingFragment extends Fragment {
             if (d.name.equals(n) || d.name.equals(name)) return d;
         }
         return null;
+    }
+
+    /** 单项直接入库：确认实际买到多少后，从采购清单移除并自动存入储备 */
+    private void askStockIn(ShoppingItem item) {
+        if (!isAdded()) return;
+        View box = LayoutInflater.from(requireContext()).inflate(R.layout.dialog_stock_in, null);
+        TextView emoji = box.findViewById(R.id.tvStockInEmoji);
+        TextView name = box.findViewById(R.id.tvStockInName);
+        EditText amount = box.findViewById(R.id.etBuyAmount);
+        emoji.setText(item.emoji == null || item.emoji.isEmpty() ? "🛒" : item.emoji);
+        name.setText(item.name);
+        String init = item.amount == null ? "" : item.amount.trim();
+        amount.setText(init.isEmpty() ? "1" : init);
+        amount.setSelection(amount.getText().length());
+
+        ScrollView scroll = new ScrollView(requireContext());
+        scroll.setFillViewport(false);
+        scroll.addView(box, new ViewGroup.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+
+        AlertDialog dlg = new MaterialAlertDialogBuilder(requireContext())
+                .setTitle("「" + item.name + "」已买到？")
+                .setView(scroll)
+                .setNegativeButton("取消", null)
+                .setPositiveButton("入库", null)
+                .create();
+        dlg.setOnShowListener(d -> {
+            Ui.makeDialogImeSafe(dlg, scroll, amount);
+            dlg.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener(v -> {
+                String amt = amount.getText().toString().trim();
+                if (amt.isEmpty()) {
+                    Toast.makeText(requireContext(), "填一下实际买了多少吧", Toast.LENGTH_SHORT).show();
+                    Anim.wiggle(amount);
+                    return;
+                }
+                item.amount = amt;
+                StockItem st = ShoppingRepo.moveToStock(requireContext(), item);
+                dlg.dismiss();
+                if (st == null) return;
+                Toast.makeText(requireContext(),
+                        "「" + st.name + "」已从清单划掉并入库：" + st.amountText() + " 🧺",
+                        Toast.LENGTH_SHORT).show();
+                load();
+                refreshBadge();
+            });
+        });
+        dlg.show();
     }
 
     private void moveToStock() {

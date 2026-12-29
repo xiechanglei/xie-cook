@@ -44,7 +44,7 @@ public class HeartBurst {
         title.setText("比心 ❤️ 谢谢你的喜欢");
         title.setTextSize(20);
         title.setTypeface(null, Typeface.BOLD);
-        title.setTextColor(0xFF1F7A50);
+        title.setTextColor(0xFF065F3C);
         title.setBackgroundResource(com.xiechanglei.xie_cook.R.drawable.bg_search);
         int ph = Ui.dp(act, 18);
         int pv = Ui.dp(act, 10);

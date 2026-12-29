@@ -13,9 +13,9 @@
         <item name="colorOnTertiary">@color/white</item>
         <item name="colorSurface">@color/surface</item>
         <item name="colorOnSurface">@color/text_primary</item>
-        <item name="colorSurfaceVariant">#F4EFE6</item>
+        <item name="colorSurfaceVariant">@color/surface_variant</item>
         <item name="colorOnSurfaceVariant">@color/text_secondary</item>
-        <item name="colorOutline">#DCD5C8</item>
+        <item name="colorOutline">@color/stroke</item>
         <item name="colorError">@color/red</item>
         <item name="android:colorBackground">@color/cream</item>
         <item name="android:windowBackground">@color/cream</item>

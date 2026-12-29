@@ -5,7 +5,7 @@
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:layout_marginBottom="10dp"
-    app:cardCornerRadius="18dp">
+    app:cardCornerRadius="20dp">
 
     <LinearLayout
         android:layout_width="match_parent"
@@ -62,6 +62,20 @@
                 android:textColor="@color/text_secondary"
                 android:textSize="12sp"/>
         </LinearLayout>
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnShopStockIn"
+            style="@style/XieButtonTonal"
+            android:layout_width="wrap_content"
+            android:layout_height="32dp"
+            android:layout_marginStart="6dp"
+            android:minWidth="0dp"
+            android:minHeight="0dp"
+            android:paddingLeft="12dp"
+            android:paddingRight="12dp"
+            android:text="入库"
+            android:textSize="12sp"
+            app:cornerRadius="16dp"/>
 
         <TextView
             android:id="@+id/tvShopDelete"

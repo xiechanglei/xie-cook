@@ -34,14 +34,15 @@
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnSaveTop"
+            style="@style/XieButton"
             android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:insetTop="0dp"
-            android:insetBottom="0dp"
+            android:layout_height="36dp"
             android:minHeight="36dp"
+            android:paddingLeft="16dp"
+            android:paddingRight="16dp"
             android:text="保存"
             android:textSize="13sp"
-            app:cornerRadius="18dp"/>
+            app:cornerRadius="16dp"/>
     </LinearLayout>
 
     <ScrollView
@@ -60,7 +61,7 @@
             android:paddingLeft="20dp"
             android:paddingTop="8dp"
             android:paddingRight="20dp"
-            android:paddingBottom="40dp">
+            android:paddingBottom="120dp">
 
             <!-- 封面 -->
             <FrameLayout
@@ -98,7 +99,7 @@
                     android:paddingRight="10dp"
                     android:paddingBottom="4dp"
                     android:text="点击选封面"
-                    android:textColor="@color/white"
+                    android:textColor="@color/green_dark"
                     android:textSize="11sp"/>
             </FrameLayout>
 
@@ -110,32 +111,22 @@
 
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/btnCoverAlbum"
-                    style="@style/Widget.Material3.Button.OutlinedButton"
+                    style="@style/XieButtonOutlined"
                     android:layout_width="0dp"
                     android:layout_height="40dp"
                     android:layout_weight="1"
-                    android:insetTop="0dp"
-                    android:insetBottom="0dp"
                     android:text="🖼 相册选封面"
-                    android:textColor="@color/green_dark"
-                    android:textSize="12sp"
-                    app:cornerRadius="20dp"
-                    app:strokeColor="@color/green_soft"/>
+                    android:textSize="12sp"/>
 
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/btnCoverCamera"
-                    style="@style/Widget.Material3.Button.OutlinedButton"
+                    style="@style/XieButtonOutlined"
                     android:layout_width="0dp"
                     android:layout_height="40dp"
                     android:layout_marginStart="8dp"
                     android:layout_weight="1"
-                    android:insetTop="0dp"
-                    android:insetBottom="0dp"
                     android:text="📷 拍封面"
-                    android:textColor="@color/green_dark"
-                    android:textSize="12sp"
-                    app:cornerRadius="20dp"
-                    app:strokeColor="@color/green_soft"/>
+                    android:textSize="12sp"/>
             </LinearLayout>
 
             <com.google.android.material.textfield.TextInputLayout
@@ -248,16 +239,11 @@
 
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/btnAddIngredient"
-                style="@style/Widget.Material3.Button.OutlinedButton"
+                style="@style/XieButtonOutlined"
                 android:layout_width="match_parent"
                 android:layout_height="42dp"
-                android:insetTop="0dp"
-                android:insetBottom="0dp"
                 android:text="＋ 添加配料"
-                android:textColor="@color/green_dark"
-                android:textSize="13sp"
-                app:cornerRadius="16dp"
-                app:strokeColor="@color/green_soft"/>
+                android:textSize="13sp"/>
 
             <!-- 调味料 -->
             <TextView
@@ -276,16 +262,11 @@
 
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/btnAddSeasoning"
-                style="@style/Widget.Material3.Button.OutlinedButton"
+                style="@style/XieButtonOutlined"
                 android:layout_width="match_parent"
                 android:layout_height="42dp"
-                android:insetTop="0dp"
-                android:insetBottom="0dp"
                 android:text="＋ 添加调味料"
-                android:textColor="@color/green_dark"
-                android:textSize="13sp"
-                app:cornerRadius="16dp"
-                app:strokeColor="@color/green_soft"/>
+                android:textSize="13sp"/>
 
             <!-- 步骤 -->
             <TextView
@@ -304,16 +285,11 @@
 
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/btnAddStep"
-                style="@style/Widget.Material3.Button.OutlinedButton"
+                style="@style/XieButtonOutlined"
                 android:layout_width="match_parent"
                 android:layout_height="42dp"
-                android:insetTop="0dp"
-                android:insetBottom="0dp"
                 android:text="＋ 添加步骤"
-                android:textColor="@color/green_dark"
-                android:textSize="13sp"
-                app:cornerRadius="16dp"
-                app:strokeColor="@color/green_soft"/>
+                android:textSize="13sp"/>
 
             <!-- 营养 -->
             <TextView
@@ -325,12 +301,12 @@
 
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/btnEstimate"
-                style="@style/Widget.Material3.Button.TonalButton"
+                style="@style/XieButtonTonal"
                 android:layout_width="wrap_content"
                 android:layout_height="38dp"
                 android:layout_marginTop="8dp"
-                android:insetTop="0dp"
-                android:insetBottom="0dp"
+                android:paddingLeft="14dp"
+                android:paddingRight="14dp"
                 android:text="✨ 根据配料智能估算"
                 android:textSize="12sp"
                 app:cornerRadius="19dp"/>
@@ -371,12 +347,12 @@
 
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/btnSaveBottom"
+                style="@style/XieButton"
                 android:layout_width="match_parent"
-                android:layout_height="54dp"
+                android:layout_height="52dp"
                 android:layout_marginTop="24dp"
                 android:text="保存菜谱"
-                android:textSize="16sp"
-                app:cornerRadius="27dp"/>
+                android:textSize="16sp"/>
         </LinearLayout>
     </ScrollView>
 </LinearLayout>

@@ -111,13 +111,13 @@ public class ReceiveShareActivity extends AppCompatActivity {
         TextView state = row.findViewById(R.id.tvInState);
         if (acceptedFlags[idx]) {
             state.setText("收下 ✓");
-            state.setTextColor(0xFF1F7A50);
-            Ui.tintBg(state, 0xFFE6F4EC);
+            state.setTextColor(0xFF065F3C);
+            Ui.tintBg(state, 0xFFD9F7E8);
             row.setAlpha(1f);
         } else {
             state.setText("婉拒");
-            state.setTextColor(0xFF7C8B82);
-            Ui.tintBg(state, 0xFFF0EAE0);
+            state.setTextColor(0xFF6B7A73);
+            Ui.tintBg(state, 0xFFEDF2EF);
             row.setAlpha(0.62f);
         }
     }

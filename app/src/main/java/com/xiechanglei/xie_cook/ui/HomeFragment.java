@@ -200,7 +200,7 @@ public class HomeFragment extends Fragment {
             tvStatExpiring.setText(String.valueOf(expCount));
             tvStatRecipes.setText(String.valueOf(recipes.size()));
         }
-        tvStatExpiring.setTextColor(expCount > 0 ? 0xFFFF6B4A : 0xFF2E9E6B);
+        tvStatExpiring.setTextColor(expCount > 0 ? 0xFFFF8A3D : 0xFF12B76A);
 
         if (expiring.isEmpty()) {
             rvExpiring.setVisibility(View.GONE);

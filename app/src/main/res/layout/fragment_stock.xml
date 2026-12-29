@@ -169,22 +169,24 @@
 
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/btnStockEmpty"
+                style="@style/XieButton"
                 android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
+                android:layout_height="46dp"
                 android:layout_marginTop="18dp"
-                android:text="添加第一件"/>
+                android:paddingLeft="22dp"
+                android:paddingRight="22dp"
+                android:text="添加第一件"
+                android:textSize="14sp"/>
         </LinearLayout>
 
         <com.google.android.material.floatingactionbutton.ExtendedFloatingActionButton
             android:id="@+id/fabAddStock"
+            style="@style/XieFab"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_gravity="bottom|end"
             android:layout_margin="20dp"
             android:text="添加食材"
-            android:textColor="@color/white"
-            app:backgroundTint="@color/green"
-            app:icon="@drawable/ic_add"
-            app:iconTint="@color/white"/>
+            app:icon="@drawable/ic_add"/>
     </FrameLayout>
 </LinearLayout>

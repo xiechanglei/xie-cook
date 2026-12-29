@@ -53,9 +53,9 @@
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnPrivacyDisagree"
-            style="@style/Widget.Material3.Button.OutlinedButton"
+            style="@style/XieButtonOutlined"
             android:layout_width="0dp"
-            android:layout_height="wrap_content"
+            android:layout_height="48dp"
             android:layout_marginEnd="6dp"
             android:layout_weight="1"
             android:text="不同意"
@@ -64,8 +64,9 @@
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnPrivacyAgree"
+            style="@style/XieButton"
             android:layout_width="0dp"
-            android:layout_height="wrap_content"
+            android:layout_height="48dp"
             android:layout_marginStart="6dp"
             android:layout_weight="1"
             android:text="同意并继续"/>

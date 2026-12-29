@@ -4,14 +4,19 @@ import android.app.Activity;
 import android.content.Context;
 import android.content.res.ColorStateList;
 import android.graphics.Color;
+import android.graphics.Rect;
 import android.graphics.drawable.Drawable;
 import android.view.LayoutInflater;
 import android.view.MotionEvent;
 import android.view.View;
+import android.view.ViewParent;
 import android.view.Window;
+import android.view.WindowManager;
 import android.view.animation.OvershootInterpolator;
+import android.widget.ScrollView;
 import android.widget.TextView;
 
+import androidx.appcompat.app.AlertDialog;
 import androidx.core.content.ContextCompat;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
@@ -70,18 +75,152 @@ public class Ui {
         ViewCompat.requestApplyInsets(v);
     }
 
-    /** 顶部 + 底部都避让系统栏 */
-    public static void applyVerticalInsets(View v) {
+    /** 底部导航栏：键盘收起时避让导航栏，键盘弹出时不再叠加导航栏高度（已由外层避让键盘） */
+    public static void applyBottomNavInset(View v) {
         final int pl = v.getPaddingLeft();
         final int pt = v.getPaddingTop();
         final int pr = v.getPaddingRight();
         final int pb = v.getPaddingBottom();
         ViewCompat.setOnApplyWindowInsetsListener(v, (view, insets) -> {
             Insets sys = insets.getInsets(WindowInsetsCompat.Type.systemBars());
-            view.setPadding(pl, pt + sys.top, pr, pb + sys.bottom);
+            Insets ime = insets.getInsets(WindowInsetsCompat.Type.ime());
+            view.setPadding(pl, pt, pr, pb + (ime.bottom > 0 ? 0 : sys.bottom));
             return insets;
         });
         ViewCompat.requestApplyInsets(v);
+    }
+
+    /** 顶部 + 底部都避让系统栏，同时底部避让软键盘 */
+    public static void applyVerticalInsets(View v) {
+        applyVerticalInsets(v, null);
+    }
+
+    /** 顶部避让状态栏，底部同时避让导航栏与软键盘；onIme 回调键盘高度（收起时为 0） */
+    public static void applyVerticalInsets(View v, IntConsumer onIme) {
+        final int pl = v.getPaddingLeft();
+        final int pt = v.getPaddingTop();
+        final int pr = v.getPaddingRight();
+        final int pb = v.getPaddingBottom();
+        ViewCompat.setOnApplyWindowInsetsListener(v, (view, insets) -> {
+            Insets sys = insets.getInsets(WindowInsetsCompat.Type.systemBars());
+            Insets ime = insets.getInsets(WindowInsetsCompat.Type.ime());
+            int bottom = Math.max(sys.bottom, ime.bottom);
+            view.setPadding(pl, pt + sys.top, pr, pb + bottom);
+            if (onIme != null) onIme.accept(ime.bottom);
+            return insets;
+        });
+        ViewCompat.requestApplyInsets(v);
+    }
+
+    /** 只避让软键盘底部（用于主页根布局：键盘弹出时底部导航与内容整体上推） */
+    public static void applyImeInsets(View v) {
+        final int pl = v.getPaddingLeft();
+        final int pt = v.getPaddingTop();
+        final int pr = v.getPaddingRight();
+        final int pb = v.getPaddingBottom();
+        ViewCompat.setOnApplyWindowInsetsListener(v, (view, insets) -> {
+            Insets ime = insets.getInsets(WindowInsetsCompat.Type.ime());
+            view.setPadding(pl, pt, pr, pb + ime.bottom);
+            return insets;
+        });
+        ViewCompat.requestApplyInsets(v);
+    }
+
+    /**
+     * 表单页专用：避让状态栏、导航栏与软键盘，并在输入框获得焦点或键盘弹出时
+     * 自动把焦点控件滚动到键盘上方的可视区域。
+     */
+    public static void applyFormInsets(Activity act, View root, ScrollView scroll) {
+        final int pl = root.getPaddingLeft();
+        final int pt = root.getPaddingTop();
+        final int pr = root.getPaddingRight();
+        final int pb = root.getPaddingBottom();
+        final int[] imeBottom = {0};
+        ViewCompat.setOnApplyWindowInsetsListener(root, (view, insets) -> {
+            Insets sys = insets.getInsets(WindowInsetsCompat.Type.systemBars());
+            Insets ime = insets.getInsets(WindowInsetsCompat.Type.ime());
+            int bottom = Math.max(sys.bottom, ime.bottom);
+            view.setPadding(pl, pt + sys.top, pr, pb + bottom);
+            boolean changed = imeBottom[0] != ime.bottom;
+            imeBottom[0] = ime.bottom;
+            if (ime.bottom > 0) {
+                scroll.postDelayed(() -> scrollFocusedIntoView(act, scroll),
+                        changed ? 60 : 180);
+            }
+            return insets;
+        });
+        ViewCompat.requestApplyInsets(root);
+        scroll.getViewTreeObserver().addOnGlobalFocusChangeListener((oldFocus, newFocus) -> {
+            if (newFocus != null) {
+                scroll.postDelayed(() -> scrollFocusedIntoView(act, scroll), 260);
+            }
+        });
+        scroll.getViewTreeObserver().addOnGlobalLayoutListener(() -> {
+            if (imeBottom[0] > 0) scrollFocusedIntoView(act, scroll);
+        });
+    }
+
+    /** 将 ScrollView 内的焦点控件滚动到可见区域（键盘避让） */
+    public static void scrollFocusedIntoView(Activity act, ScrollView scroll) {
+        if (act == null || scroll == null) return;
+        keepVisible(scroll, act.getCurrentFocus());
+    }
+
+    /** 把 ScrollView 内指定的控件（正在输入的输入框等）滚动到可见区域 */
+    public static void keepVisible(ScrollView scroll, View f) {
+        if (scroll == null || f == null || !isDescendantOf(f, scroll)) return;
+        int h = scroll.getHeight();
+        if (h <= 0) return;
+        Rect r = new Rect();
+        try {
+            scroll.offsetDescendantRectToMyCoords(f, r);
+        } catch (Exception e) {
+            return;
+        }
+        int margin = dp(scroll.getContext(), 28);
+        int delta = 0;
+        if (r.bottom + margin > h) {
+            delta = r.bottom + margin - h;
+        } else if (r.top - margin < 0) {
+            delta = r.top - margin;
+        }
+        if (delta != 0) scroll.smoothScrollBy(0, delta);
+    }
+
+    private static boolean isDescendantOf(View v, View ancestor) {
+        ViewParent p = v.getParent();
+        while (p != null) {
+            if (p == ancestor) return true;
+            p = p.getParent();
+        }
+        return false;
+    }
+
+    /**
+     * 弹窗内嵌输入框时：窗口避让键盘，并在键盘弹出 / 输入框获焦时把输入框滚到可见区域。
+     * 需在弹窗 show 后（setOnShowListener 中）调用。
+     */
+    public static void makeDialogImeSafe(AlertDialog dlg, ScrollView scroll, View input) {
+        if (dlg == null || scroll == null) return;
+        Window w = dlg.getWindow();
+        if (w != null) {
+            w.setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_ADJUST_RESIZE);
+        }
+        // 边缘到边缘的弹窗窗口不会自动避让键盘，这里兜底：底部让出键盘高度并滚动输入框
+        ViewCompat.setOnApplyWindowInsetsListener(scroll, (v, insets) -> {
+            Insets ime = insets.getInsets(WindowInsetsCompat.Type.ime());
+            v.setPadding(v.getPaddingLeft(), v.getPaddingTop(), v.getPaddingRight(), ime.bottom);
+            if (ime.bottom > 0 && input != null) {
+                v.postDelayed(() -> keepVisible(scroll, input), 120);
+            }
+            return insets;
+        });
+        ViewCompat.requestApplyInsets(scroll);
+        if (input != null) {
+            input.setOnFocusChangeListener((v, hasFocus) -> {
+                if (hasFocus) scroll.postDelayed(() -> keepVisible(scroll, input), 280);
+            });
+        }
     }
 
     public static void tintBg(View v, int color) {
@@ -106,61 +245,61 @@ public class Ui {
     // 剩余天数对应的颜色
     public static int statusColor(int daysLeft) {
         if (daysLeft < 0) return 0xFFE5484D;
-        if (daysLeft <= 2) return 0xFFFF6B4A;
-        if (daysLeft <= 5) return 0xFFB26A00;
-        return 0xFF2E9E6B;
+        if (daysLeft <= 2) return 0xFFFF8A3D;
+        if (daysLeft <= 5) return 0xFFD97706;
+        return 0xFF12B76A;
     }
 
     public static int statusBg(int daysLeft) {
         if (daysLeft < 0) return 0xFFFDECEC;
-        if (daysLeft <= 2) return 0xFFFFEDE8;
-        if (daysLeft <= 5) return 0xFFFFF3E0;
-        return 0xFFE6F4EC;
+        if (daysLeft <= 2) return 0xFFFFEFE3;
+        if (daysLeft <= 5) return 0xFFFEF3C7;
+        return 0xFFD9F7E8;
     }
 
     public static int categoryColor(String category) {
-        if (category == null) return 0xFF7C8B82;
+        if (category == null) return 0xFF6B7A73;
         switch (category) {
             case "蔬菜":
-                return 0xFF2E9E6B;
+                return 0xFF12B76A;
             case "肉蛋":
-                return 0xFFFF6B4A;
+                return 0xFFFF8A3D;
             case "水产":
-                return 0xFF4A90E2;
+                return 0xFF3B82F6;
             case "主食":
-                return 0xFFC98A1B;
+                return 0xFFD97706;
             case "水果":
-                return 0xFFE05B8C;
+                return 0xFFEC4899;
             case "乳制品":
-                return 0xFF6C7BD9;
+                return 0xFF8B5CF6;
             case "豆制品":
                 return 0xFFB07B4F;
             case "菌菇":
                 return 0xFF9C6B4E;
             case "干货":
-                return 0xFFB98532;
+                return 0xFFC98A1B;
             case "调味料":
-                return 0xFF8E6FCB;
+                return 0xFF14B8A6;
             default:
-                return 0xFF7C8B82;
+                return 0xFF6B7A73;
         }
     }
 
     public static int categoryBg(String category) {
-        if (category == null) return 0xFFF1EFEA;
+        if (category == null) return 0xFFEDF2EF;
         switch (category) {
             case "蔬菜":
-                return 0xFFE6F4EC;
+                return 0xFFD9F7E8;
             case "肉蛋":
-                return 0xFFFFEDE8;
+                return 0xFFFFEFE3;
             case "水产":
                 return 0xFFEAF2FD;
             case "主食":
-                return 0xFFFFF4DF;
+                return 0xFFFEF3C7;
             case "水果":
-                return 0xFFFDEBF2;
+                return 0xFFFDE7F3;
             case "乳制品":
-                return 0xFFEDEFFB;
+                return 0xFFF1ECFE;
             case "豆制品":
                 return 0xFFF6EEE7;
             case "菌菇":
@@ -168,9 +307,9 @@ public class Ui {
             case "干货":
                 return 0xFFFBF1E2;
             case "调味料":
-                return 0xFFF1ECFA;
+                return 0xFFE6FAF7;
             default:
-                return 0xFFF1EFEA;
+                return 0xFFEDF2EF;
         }
     }
 

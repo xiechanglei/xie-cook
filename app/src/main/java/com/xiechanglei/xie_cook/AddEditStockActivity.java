@@ -81,7 +81,7 @@ public class AddEditStockActivity extends AppCompatActivity {
         registerPhotoLaunchers();
         setContentView(R.layout.activity_add_stock);
         Ui.edgeToEdge(this);
-        Ui.applyVerticalInsets(findViewById(R.id.root));
+        Ui.applyFormInsets(this, findViewById(R.id.root), findViewById(R.id.scroll));
 
         kind = getIntent().getIntExtra(EXTRA_KIND, StockItem.KIND_INGREDIENT);
         editId = getIntent().getLongExtra(EXTRA_ID, 0);

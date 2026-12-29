@@ -49,7 +49,8 @@ public class MainActivity extends AppCompatActivity {
         Ui.edgeToEdge(this);
         setContentView(R.layout.activity_main);
         bottomNav = findViewById(R.id.bottomNav);
-        Ui.applyBottomInset(bottomNav);
+        Ui.applyImeInsets(findViewById(R.id.mainRoot));
+        Ui.applyBottomNavInset(bottomNav);
         bottomNav.setOnItemSelectedListener(item -> {
             if (item.getItemId() == R.id.nav_donate) {
                 // 打赏不切换页面，弹窗展示赞赏码，保存后比心动画

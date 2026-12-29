@@ -8,25 +8,34 @@ import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.EditText;
+import android.widget.ScrollView;
+import android.widget.SeekBar;
 import android.widget.TextView;
+import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
+import androidx.appcompat.app.AlertDialog;
 import androidx.fragment.app.Fragment;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
+import com.google.android.material.button.MaterialButton;
 import com.google.android.material.chip.ChipGroup;
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import com.google.android.material.floatingactionbutton.ExtendedFloatingActionButton;
 import com.google.android.material.tabs.TabLayout;
+import com.google.android.material.textfield.TextInputLayout;
 import com.xiechanglei.xie_cook.AddEditStockActivity;
 import com.xiechanglei.xie_cook.R;
+import com.xiechanglei.xie_cook.data.DictRepo;
 import com.xiechanglei.xie_cook.data.StockRepo;
+import com.xiechanglei.xie_cook.model.DictItem;
 import com.xiechanglei.xie_cook.model.StockItem;
 import com.xiechanglei.xie_cook.util.Anim;
 import com.xiechanglei.xie_cook.util.DateUtil;
 import com.xiechanglei.xie_cook.util.Ui;
+import com.xiechanglei.xie_cook.util.Units;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -124,6 +133,11 @@ public class StockFragment extends Fragment {
             public void onStockLongClick(StockItem item) {
                 confirmDelete(item);
             }
+
+            @Override
+            public void onStockConsume(StockItem item) {
+                askConsume(item);
+            }
         });
 
         View.OnClickListener add = view -> {
@@ -150,6 +164,179 @@ public class StockFragment extends Fragment {
                     load();
                 })
                 .show();
+    }
+
+    /** 用掉当前批次：手动填数量或拖滑块，扣到 0 自动移除该批次 */
+    private void askConsume(StockItem item) {
+        if (!isAdded()) return;
+        View box = LayoutInflater.from(requireContext()).inflate(R.layout.dialog_stock_consume, null);
+        TextView emoji = box.findViewById(R.id.tvConsumeEmoji);
+        TextView info = box.findViewById(R.id.tvConsumeInfo);
+        TextInputLayout til = box.findViewById(R.id.tilConsumeAmount);
+        EditText et = box.findViewById(R.id.etConsumeAmount);
+        SeekBar sb = box.findViewById(R.id.sbConsume);
+
+        emoji.setText(item.emoji == null || item.emoji.isEmpty() ? "🍽️" : item.emoji);
+        info.setText("当前 " + item.amountText() + " · " + DateUtil.shortDate(item.expiryDate()) + " 到期 · "
+                + DateUtil.daysLeftText(item.daysLeft()));
+
+        sb.setMax(100);
+        sb.setProgress(0);
+        final boolean[] syncing = {false};
+        sb.setOnSeekBarChangeListener(new SeekBar.OnSeekBarChangeListener() {
+            @Override
+            public void onProgressChanged(SeekBar seekBar, int progress, boolean fromUser) {
+                if (!fromUser || syncing[0]) return;
+                syncing[0] = true;
+                if (progress <= 0) {
+                    et.setText("");
+                } else {
+                    double q = qtyByPercent(item, progress);
+                    et.setText(Units.fmt(q) + item.unit);
+                    et.setSelection(et.getText().length());
+                }
+                syncing[0] = false;
+                til.setError(null);
+            }
+
+            @Override
+            public void onStartTrackingTouch(SeekBar seekBar) {
+            }
+
+            @Override
+            public void onStopTrackingTouch(SeekBar seekBar) {
+            }
+        });
+        et.addTextChangedListener(new TextWatcher() {
+            @Override
+            public void beforeTextChanged(CharSequence s, int start, int count, int after) {
+            }
+
+            @Override
+            public void onTextChanged(CharSequence s, int start, int before, int count) {
+            }
+
+            @Override
+            public void afterTextChanged(Editable s) {
+                if (syncing[0]) return;
+                String txt = s.toString().trim();
+                double q = txt.isEmpty() ? 0 : resolveConsumeQty(item, txt);
+                int p = q <= 0 ? 0 : (int) Math.round(Math.min(1, q / item.amount) * 100);
+                syncing[0] = true;
+                if (sb.getProgress() != p) sb.setProgress(p);
+                syncing[0] = false;
+                til.setError(null);
+            }
+        });
+
+        ScrollView scroll = new ScrollView(requireContext());
+        scroll.setFillViewport(false);
+        scroll.addView(box, new ViewGroup.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+
+        AlertDialog dlg = new MaterialAlertDialogBuilder(requireContext())
+                .setTitle("用掉「" + item.name + "」")
+                .setView(scroll)
+                .setNegativeButton("取消", null)
+                .setPositiveButton("用掉", null)
+                .create();
+        dlg.setOnShowListener(d -> {
+            Ui.makeDialogImeSafe(dlg, scroll, et);
+            dlg.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener(v -> {
+                String txt = et.getText().toString().trim();
+                if (txt.isEmpty()) {
+                    til.setError("填一下用掉了多少");
+                    Anim.wiggle(et);
+                    return;
+                }
+                double qty = resolveConsumeQty(item, txt);
+                if (qty <= 0) {
+                    til.setError("没看懂这个数量，试试 2个 / 200g");
+                    Anim.wiggle(et);
+                    return;
+                }
+                til.setError(null);
+                double left = StockRepo.consume(requireContext(), item.id, qty);
+                if (left < 0) return;
+                dlg.dismiss();
+                if (left <= 0) {
+                    Toast.makeText(requireContext(),
+                            "「" + item.name + "」这一批已用完，已从储备移除 🧺",
+                            Toast.LENGTH_SHORT).show();
+                } else {
+                    Toast.makeText(requireContext(),
+                            "「" + item.name + "」用掉 " + Units.fmt(qty) + item.unit
+                                    + "，还剩 " + Units.fmt(left) + item.unit,
+                            Toast.LENGTH_SHORT).show();
+                }
+                load();
+            });
+        });
+        dlg.show();
+    }
+
+    /** 滑块百分比换算成实际扣减量：个/颗等计数单位取整，克/斤等称重单位保留一位小数 */
+    private double qtyByPercent(StockItem item, int progress) {
+        double q = item.amount * progress / 100.0;
+        if (isDiscreteUnit(item.unit)) {
+            q = Math.round(q);
+            if (q < 1) q = 1;
+        } else {
+            q = Math.round(q * 10) / 10.0;
+            if (q < 0.1) q = 0.1;
+        }
+        if (q > item.amount) q = item.amount;
+        return q;
+    }
+
+    private boolean isDiscreteUnit(String unit) {
+        String u = Units.normUnit(unit);
+        switch (u) {
+            case "个":
+            case "颗":
+            case "只":
+            case "枚":
+            case "根":
+            case "片":
+            case "条":
+            case "棵":
+            case "头":
+            case "把":
+            case "袋":
+            case "瓶":
+            case "盒":
+            case "罐":
+            case "包":
+            case "块":
+            case "支":
+            case "张":
+            case "份":
+            case "朵":
+            case "瓣":
+                return true;
+            default:
+                return false;
+        }
+    }
+
+    /** 把输入数量换算成该批次的计量单位：同单位直接算，不同单位用词典克重换算；超出当前数量按全部用完处理 */
+    private double resolveConsumeQty(StockItem item, String text) {
+        Units.Parsed p = Units.parse(text);
+        if (p.value <= 0) return -1;
+        String inUnit = Units.normUnit(p.unit);
+        String itemUnit = Units.normUnit(item.unit);
+        double qty;
+        if (inUnit.isEmpty() || inUnit.equals(itemUnit)) {
+            qty = p.value;
+        } else {
+            DictItem dict = DictRepo.find(requireContext(), item.name);
+            double fromG = Units.toGrams(p.value, p.unit, dict);
+            double perUnit = Units.toGrams(1, item.unit, dict);
+            if (fromG <= 0 || perUnit <= 0) return -1;
+            qty = fromG / perUnit;
+        }
+        if (qty > item.amount) qty = item.amount;
+        return qty <= 0 ? -1 : qty;
     }
 
     @Override

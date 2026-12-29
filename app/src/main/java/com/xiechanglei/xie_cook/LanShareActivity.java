@@ -243,7 +243,7 @@ public class LanShareActivity extends AppCompatActivity {
 
         TextView tv = new TextView(this);
         tv.setTextSize(14);
-        tv.setTextColor(0xFF1E2A24);
+        tv.setTextColor(0xFF12201A);
         tv.setLineSpacing(Ui.dp(this, 3), 1f);
         tv.setTypeface(null, Typeface.NORMAL);
         tv.setText("正在递给「" + deviceName + "」" + count + " 道菜谱…\n等对方确认接收");

@@ -90,7 +90,7 @@ public class AddEditRecipeActivity extends AppCompatActivity {
 
         setContentView(R.layout.activity_add_recipe);
         Ui.edgeToEdge(this);
-        Ui.applyVerticalInsets(findViewById(R.id.root));
+        Ui.applyFormInsets(this, findViewById(R.id.root), findViewById(R.id.scroll));
 
         editId = getIntent().getLongExtra(EXTRA_ID, 0);
         editing = editId > 0 ? RecipeRepo.get(this, editId) : null;

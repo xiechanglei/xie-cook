@@ -110,6 +110,11 @@
         </LinearLayout>
     </ScrollView>
 
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:background="@color/divider"/>
+
     <LinearLayout
         android:id="@+id/receiveBottom"
         android:layout_width="match_parent"
@@ -124,12 +129,10 @@
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnRejectAll"
-            style="@style/Widget.Material3.Button.OutlinedButton"
+            style="@style/XieButtonOutlined"
             android:layout_width="0dp"
             android:layout_height="46dp"
             android:layout_weight="1"
-            android:insetTop="0dp"
-            android:insetBottom="0dp"
             android:paddingLeft="2dp"
             android:paddingRight="2dp"
             android:text="全部拒绝"
@@ -140,13 +143,11 @@
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnConfirm"
-            style="@style/Widget.Material3.Button.TonalButton"
+            style="@style/XieButtonTonal"
             android:layout_width="0dp"
             android:layout_height="46dp"
             android:layout_marginStart="8dp"
             android:layout_weight="1"
-            android:insetTop="0dp"
-            android:insetBottom="0dp"
             android:paddingLeft="2dp"
             android:paddingRight="2dp"
             android:text="确认(1)"
@@ -155,12 +156,11 @@
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnAcceptAll"
+            style="@style/XieButton"
             android:layout_width="0dp"
             android:layout_height="46dp"
             android:layout_marginStart="8dp"
             android:layout_weight="1"
-            android:insetTop="0dp"
-            android:insetBottom="0dp"
             android:paddingLeft="2dp"
             android:paddingRight="2dp"
             android:text="全部接受"

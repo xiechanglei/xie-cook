@@ -28,6 +28,9 @@ public class StockAdapter extends RecyclerView.Adapter<StockAdapter.VH> {
         void onStockClick(StockItem item);
 
         void onStockLongClick(StockItem item);
+
+        /** 用掉这批食材的一部分或全部 */
+        void onStockConsume(StockItem item);
     }
 
     private final List<StockItem> data = new ArrayList<>();
@@ -66,20 +69,16 @@ public class StockAdapter extends RecyclerView.Adapter<StockAdapter.VH> {
             h.emoji.setVisibility(View.VISIBLE);
         }
         h.name.setText(s.name);
-        String sub = s.storage + " · " + s.amountText();
-        if (s.category != null && !s.category.isEmpty()) sub += " · " + s.category;
-        sub += " · 购买 " + DateUtil.shortDate(s.purchaseDate);
-        h.sub.setText(sub);
+        h.sub.setText(s.amountText() + " · " + s.storage + " · 购买 " + DateUtil.shortDate(s.purchaseDate));
 
         h.days.setText(DateUtil.daysLeftText(days));
         Ui.tintBg(h.days, Ui.statusBg(days));
         h.days.setTextColor(Ui.statusColor(days));
-        h.expiry.setText(DateUtil.shortDate(s.expiryDate()) + " 到期");
 
         h.pb.setProgress(s.freshnessPercent());
         int color = Ui.statusColor(days);
         h.pb.setProgressTintList(ColorStateList.valueOf(color));
-        h.pb.setProgressBackgroundTintList(ColorStateList.valueOf(0xFFF1EFEA));
+        h.pb.setProgressBackgroundTintList(ColorStateList.valueOf(0xFFEDF2EF));
 
         h.itemView.setOnClickListener(v -> {
             if (listener != null) listener.onStockClick(s);
@@ -90,6 +89,9 @@ public class StockAdapter extends RecyclerView.Adapter<StockAdapter.VH> {
                 return true;
             }
             return false;
+        });
+        h.use.setOnClickListener(v -> {
+            if (listener != null) listener.onStockConsume(s);
         });
         Ui.pressScale(h.itemView);
         if (animated.add(s.id)) {
@@ -104,7 +106,7 @@ public class StockAdapter extends RecyclerView.Adapter<StockAdapter.VH> {
     }
 
     static class VH extends RecyclerView.ViewHolder {
-        final TextView emoji, name, sub, days, expiry;
+        final TextView emoji, name, sub, days, use;
         final ImageView photo;
         final View avatarBox;
         final ProgressBar pb;
@@ -117,8 +119,8 @@ public class StockAdapter extends RecyclerView.Adapter<StockAdapter.VH> {
             name = v.findViewById(R.id.tvStockName);
             sub = v.findViewById(R.id.tvStockSub);
             days = v.findViewById(R.id.tvStockDays);
-            expiry = v.findViewById(R.id.tvStockExpiry);
             pb = v.findViewById(R.id.pbStockFresh);
+            use = v.findViewById(R.id.btnStockUse);
         }
     }
 }

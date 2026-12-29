@@ -18,6 +18,11 @@ public class DateUtil {
         return c.getTimeInMillis();
     }
 
+    /** 两个时间戳是否落在同一个自然日 */
+    public static boolean sameDay(long a, long b) {
+        return startOfDay(a) == startOfDay(b);
+    }
+
     /** 距离某天还有几天，按自然日计算 */
     public static int daysLeft(long target) {
         long diff = startOfDay(target) - startOfDay(System.currentTimeMillis());

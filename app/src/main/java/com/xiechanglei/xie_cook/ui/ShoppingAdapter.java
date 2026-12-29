@@ -24,6 +24,9 @@ public class ShoppingAdapter extends RecyclerView.Adapter<ShoppingAdapter.VH> {
         void onToggle(ShoppingItem item);
 
         void onDelete(ShoppingItem item);
+
+        /** 单项直接入库为储备 */
+        void onStockIn(ShoppingItem item);
     }
 
     private final List<ShoppingItem> data = new ArrayList<>();
@@ -64,14 +67,14 @@ public class ShoppingAdapter extends RecyclerView.Adapter<ShoppingAdapter.VH> {
             h.check.setText("✓");
             h.check.setTextColor(0xFFFFFFFF);
             h.name.setPaintFlags(h.name.getPaintFlags() | Paint.STRIKE_THRU_TEXT_FLAG);
-            h.name.setTextColor(0xFFA9B4AD);
+            h.name.setTextColor(0xFF9BADA4);
             h.emoji.setAlpha(0.5f);
             h.amount.setAlpha(0.6f);
         } else {
             h.check.setBackgroundResource(R.drawable.bg_check_off);
             h.check.setText("");
             h.name.setPaintFlags(h.name.getPaintFlags() & ~Paint.STRIKE_THRU_TEXT_FLAG);
-            h.name.setTextColor(0xFF1E2A24);
+            h.name.setTextColor(0xFF12201A);
             h.emoji.setAlpha(1f);
             h.amount.setAlpha(1f);
         }
@@ -81,6 +84,9 @@ public class ShoppingAdapter extends RecyclerView.Adapter<ShoppingAdapter.VH> {
         });
         h.del.setOnClickListener(v -> {
             if (listener != null) listener.onDelete(s);
+        });
+        h.stockIn.setOnClickListener(v -> {
+            if (listener != null) listener.onStockIn(s);
         });
         Ui.pressScale(h.itemView);
         if (animated.add(s.id)) Anim.staggerIn(h.itemView, position);
@@ -92,7 +98,7 @@ public class ShoppingAdapter extends RecyclerView.Adapter<ShoppingAdapter.VH> {
     }
 
     static class VH extends RecyclerView.ViewHolder {
-        final TextView check, emoji, name, amount, del;
+        final TextView check, emoji, name, amount, del, stockIn;
 
         VH(@NonNull View v) {
             super(v);
@@ -101,6 +107,7 @@ public class ShoppingAdapter extends RecyclerView.Adapter<ShoppingAdapter.VH> {
             name = v.findViewById(R.id.tvShopName);
             amount = v.findViewById(R.id.tvShopAmount);
             del = v.findViewById(R.id.tvShopDelete);
+            stockIn = v.findViewById(R.id.btnShopStockIn);
         }
     }
 }

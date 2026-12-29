@@ -5,6 +5,7 @@ import android.text.InputFilter;
 import android.view.ViewGroup;
 import android.widget.EditText;
 import android.widget.LinearLayout;
+import android.widget.ScrollView;
 import android.widget.TextView;
 import android.widget.Toast;
 
@@ -25,7 +26,7 @@ public class NamePrompt {
 
         TextView tip = new TextView(ctx);
         tip.setTextSize(13);
-        tip.setTextColor(0xFF7C8B82);
+        tip.setTextColor(0xFF6B7A73);
         tip.setLineSpacing(Ui.dp(ctx, 3), 1f);
         tip.setText(firstTime
                 ? "江湖规矩，初来乍到先报个名号～\n\n扫描附近设备时，其他厨房看到的就是你的名号，比如「米其林在逃主厨」「深夜放毒小能手」「只会煮泡面但很自信」。\n\n放心，以后在首页点自己头像随时能改。"
@@ -38,8 +39,8 @@ public class NamePrompt {
         int pv = Ui.dp(ctx, 13);
         et.setPadding(ph, pv, ph, pv);
         et.setTextSize(15);
-        et.setTextColor(0xFF1E2A24);
-        et.setHintTextColor(0xFFA9B4AD);
+        et.setTextColor(0xFF12201A);
+        et.setHintTextColor(0xFF9BADA4);
         et.setHint("你的名号，例如：隔壁老王");
         et.setSingleLine(true);
         et.setFilters(new InputFilter[]{new InputFilter.LengthFilter(12)});
@@ -53,26 +54,36 @@ public class NamePrompt {
         lp.topMargin = Ui.dp(ctx, 14);
         box.addView(et, lp);
 
+        // 包一层 ScrollView：键盘顶出时弹窗可收缩、可滚动，输入框不会被键盘挡住
+        ScrollView scroll = new ScrollView(ctx);
+        scroll.setFillViewport(false);
+        scroll.addView(box, new ViewGroup.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+
         AlertDialog dlg = new MaterialAlertDialogBuilder(ctx)
                 .setTitle(firstTime ? "报上名来！👨‍🍳" : "改个名号 ✏️")
-                .setView(box)
+                .setView(scroll)
                 .setCancelable(!firstTime)
                 .setNegativeButton(firstTime ? null : "算了", null)
                 .setPositiveButton(firstTime ? "就这名号！" : "保存", null)
                 .create();
-        dlg.setOnShowListener(d -> dlg.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener(v -> {
-            String name = et.getText().toString().trim();
-            if (name.isEmpty()) {
-                et.setError("名号不能是空的呀～");
-                Anim.wiggle(et);
-                return;
-            }
-            lan.setChefName(name);
-            Toast.makeText(ctx.getApplicationContext(),
-                    "名号已定：\"" + name + "\"，附近的大厨都能看到啦 🎉", Toast.LENGTH_SHORT).show();
-            dlg.dismiss();
-            if (onDone != null) onDone.run();
-        }));
+        dlg.setOnShowListener(d -> {
+            Ui.makeDialogImeSafe(dlg, scroll, et);
+
+            dlg.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener(v -> {
+                String name = et.getText().toString().trim();
+                if (name.isEmpty()) {
+                    et.setError("名号不能是空的呀～");
+                    Anim.wiggle(et);
+                    return;
+                }
+                lan.setChefName(name);
+                Toast.makeText(ctx.getApplicationContext(),
+                        "名号已定：\"" + name + "\"，附近的大厨都能看到啦 🎉", Toast.LENGTH_SHORT).show();
+                dlg.dismiss();
+                if (onDone != null) onDone.run();
+            });
+        });
         dlg.show();
     }
 }

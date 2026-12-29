@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>恋爱脑 · 隐私政策</title>
+    <style>
+        :root {
+            --bg: #fff7f9;
+            --card: #ffffff;
+            --text: #3a1c2b;
+            --muted: #8b6274;
+            --primary: #e23e71;
+            --line: #f6d7e1;
+        }
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(180deg, #fff7f9 0%, #ffedf3 100%);
+            color: var(--text);
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+            line-height: 1.75;
+        }
+        .wrap {
+            max-width: 760px;
+            margin: 0 auto;
+            padding: 32px 20px 56px;
+        }
+        .card {
+            background: var(--card);
+            border: 1px solid var(--line);
+            border-radius: 22px;
+            padding: 28px 24px;
+            box-shadow: 0 8px 30px rgba(255, 143, 176, 0.12);
+        }
+        h1 {
+            margin: 0 0 8px;
+            font-size: 26px;
+            color: var(--text);
+        }
+        .lead {
+            margin: 0 0 24px;
+            color: var(--muted);
+            font-size: 14px;
+        }
+        h2 {
+            margin: 26px 0 8px;
+            font-size: 17px;
+            color: var(--primary);
+        }
+        p {
+            margin: 0 0 10px;
+            color: var(--muted);
+            font-size: 14.5px;
+            white-space: pre-line;
+        }
+        .meta {
+            margin-top: 28px;
+            padding-top: 16px;
+            border-top: 1px solid var(--line);
+            color: #c3a3b1;
+            font-size: 12.5px;
+        }
+        @media (max-width: 480px) {
+            .wrap { padding: 20px 12px 40px; }
+            .card { padding: 22px 16px; border-radius: 18px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+</head>
+<body>
+<div class="wrap">
+    <div class="card">
+        <h1>恋爱脑隐私政策</h1>
+        <p class="lead">我们相信，喜欢一个人是很私密的事，所以你的记录也只属于你自己。</p>
+
+        <h2>一、适用范围</h2>
+        <p>本隐私政策适用于「恋爱脑」Android 应用（包名 com.xiechanglei.lianainao）。</p>
+        <p>「恋爱脑」是一款纯本地的恋爱记录工具，用来记录纪念日、TA 的喜好、日记、照片、视频和语音。我们非常重视你的隐私，并坚持最小化收集原则。</p>
+
+        <h2>二、我们收集哪些信息</h2>
+        <p>我们不收集、不上传、不共享你的任何个人信息。</p>
+        <p>你在应用内填写的纪念日、TA 的喜好信息、称呼、日记文字、照片、视频、语音，以及陷落值等数据，全部只保存在你的手机本地存储（应用私有目录与 SharedPreferences）中。</p>
+        <p>本应用没有声明 INTERNET 权限，技术上无法联网上传任何数据；也不接入任何第三方统计、广告、崩溃上报或支付 SDK。</p>
+
+        <h2>三、权限说明</h2>
+        <p>• 通知权限（POST_NOTIFICATIONS）：用于在纪念日满一个月、100 天、520 天、周年和生日当天发送提醒通知；不开启也不会影响其他功能。</p>
+        <p>• 开机启动相关（RECEIVE_BOOT_COMPLETED）：用于手机重启后恢复纪念日提醒的定时调度。</p>
+        <p>• 精确闹钟（SCHEDULE_EXACT_ALARM）：用于让纪念日与生日提醒尽量准时触发；若系统未授权则自动降级为普通定时提醒。</p>
+        <p>• 麦克风（RECORD_AUDIO）：仅在你主动录制语音日记时使用，录音文件只保存在应用私有目录，不会上传。</p>
+        <p>• 相册与相机：添加照片或视频时，通过系统照片选择器或系统相机完成，应用只接收你明确选择/拍摄的那一个文件并复制到应用私有目录；本应用不申请存储权限，也不直接调用相机硬件权限。</p>
+
+        <h2>四、存储、备份与删除</h2>
+        <p>你的数据仅存储在设备本地：应用会关闭系统自动备份（allowBackup=false），避免记录被上传到云端备份。</p>
+        <p>你可以在「设置 - 重置所有数据」中一键清空全部纪念日、喜好、日记及媒体文件；卸载应用也会一并删除全部本地数据。</p>
+        <p>请在更换手机或清理应用数据前自行保留需要的内容，我们无法帮你找回已删除的数据。</p>
+
+        <h2>五、第三方 SDK</h2>
+        <p>本应用不集成任何第三方 SDK，不存在第三方收集或共享个人信息的情形。</p>
+
+        <h2>六、赞赏功能说明</h2>
+        <p>应用内提供「请作者喝杯咖啡」入口，展示的是静态微信赞赏码图片。</p>
+        <p>赞赏完全出于自愿，不影响任何功能，不提供任何与赞赏挂钩的权益或解锁内容。</p>
+        <p>点按「保存到相册」只是把这张静态图片写入本机相册，应用不接触、不存储任何支付信息；支付行为在微信内完成。</p>
+
+        <h2>七、未成年人保护</h2>
+        <p>未成年人应在监护人的指导和同意下使用本应用。我们不会主动收集未成年人的任何个人信息。</p>
+
+        <h2>八、政策更新</h2>
+        <p>当应用功能或权限使用发生变化时，我们可能更新本政策，并在应用内重新提示你阅读与同意。</p>
+        <p>本政策当前版本生效日期：2026年12月29日。</p>
+
+        <h2>九、联系我们</h2>
+        <p>如果你对本政策有任何疑问或建议，可以通过应用商店页面提供的开发者联系方式与我们取得联系。</p>
+
+        <p class="meta">恋爱脑 v1.0 · 所有数据只保存在你的手机本地</p>
+    </div>
+</div>
+</body>
+</html>

@@ -34,14 +34,15 @@
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnSave"
+            style="@style/XieButton"
             android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:insetTop="0dp"
-            android:insetBottom="0dp"
+            android:layout_height="36dp"
             android:minHeight="36dp"
+            android:paddingLeft="16dp"
+            android:paddingRight="16dp"
             android:text="保存"
             android:textSize="13sp"
-            app:cornerRadius="18dp"/>
+            app:cornerRadius="16dp"/>
     </LinearLayout>
 
     <ScrollView
@@ -60,7 +61,7 @@
             android:paddingLeft="20dp"
             android:paddingTop="8dp"
             android:paddingRight="20dp"
-            android:paddingBottom="36dp">
+            android:paddingBottom="120dp">
 
             <com.google.android.material.textfield.TextInputLayout
                 android:id="@+id/tilName"
@@ -471,12 +472,12 @@
 
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/btnSaveBottom"
+                style="@style/XieButton"
                 android:layout_width="match_parent"
-                android:layout_height="54dp"
+                android:layout_height="52dp"
                 android:layout_marginTop="24dp"
                 android:text="保存到储备"
-                android:textSize="16sp"
-                app:cornerRadius="27dp"/>
+                android:textSize="16sp"/>
         </LinearLayout>
     </ScrollView>
 </LinearLayout>

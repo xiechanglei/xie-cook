@@ -79,14 +79,14 @@ public class PickRecipeAdapter extends RecyclerView.Adapter<PickRecipeAdapter.VH
             h.match.setVisibility(View.VISIBLE);
             if (m.canCook()) {
                 h.match.setText("现在能做");
-                Ui.tintBg(h.match, 0xFFE6F4EC);
-                h.match.setTextColor(0xFF1F7A50);
+                Ui.tintBg(h.match, 0xFFD9F7E8);
+                h.match.setTextColor(0xFF065F3C);
             } else {
                 String miss = m.missingSummary();
                 if (miss.length() > 8) miss = miss.substring(0, 8) + "…";
                 h.match.setText("差 " + m.missingIngredients.size() + " 样：" + miss);
-                Ui.tintBg(h.match, 0xFFFFF3E0);
-                h.match.setTextColor(0xFFA86400);
+                Ui.tintBg(h.match, 0xFFFEF3C7);
+                h.match.setTextColor(0xFF92400E);
             }
         }
 

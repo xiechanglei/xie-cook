@@ -66,8 +66,25 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="18dp"
             android:background="@drawable/bg_hero"
+            android:clipToOutline="true"
             android:clickable="true"
             android:focusable="true">
+
+            <View
+                android:layout_width="150dp"
+                android:layout_height="150dp"
+                android:layout_gravity="top|end"
+                android:layout_marginTop="-52dp"
+                android:layout_marginEnd="-40dp"
+                android:background="@drawable/bg_circle_white12"/>
+
+            <View
+                android:layout_width="96dp"
+                android:layout_height="96dp"
+                android:layout_gravity="bottom|start"
+                android:layout_marginStart="-32dp"
+                android:layout_marginBottom="-38dp"
+                android:background="@drawable/bg_circle_white12"/>
 
             <LinearLayout
                 android:layout_width="match_parent"
@@ -114,6 +131,7 @@
                     android:text="帮我决定"
                     android:textColor="@color/green_dark"
                     android:textSize="14sp"
+                    android:textStyle="bold"
                     app:backgroundTint="@color/white"
                     app:cornerRadius="20dp"
                     app:icon="@drawable/ic_food"
@@ -145,8 +163,7 @@
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_marginEnd="5dp"
-                android:layout_weight="1"
-                app:cardCornerRadius="18dp">
+                android:layout_weight="1">
 
                 <LinearLayout
                     android:layout_width="match_parent"
@@ -180,8 +197,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginLeft="5dp"
                 android:layout_marginRight="5dp"
-                android:layout_weight="1"
-                app:cardCornerRadius="18dp">
+                android:layout_weight="1">
 
                 <LinearLayout
                     android:layout_width="match_parent"
@@ -214,8 +230,7 @@
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_marginStart="5dp"
-                android:layout_weight="1"
-                app:cardCornerRadius="18dp">
+                android:layout_weight="1">
 
                 <LinearLayout
                     android:layout_width="match_parent"
@@ -252,29 +267,29 @@
 
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/btnQuickStock"
-                style="@style/Widget.Material3.Button.OutlinedButton"
+                style="@style/XieButtonOutlined"
                 android:layout_width="0dp"
-                android:layout_height="wrap_content"
+                android:layout_height="46dp"
                 android:layout_marginEnd="5dp"
                 android:layout_weight="1"
                 android:text="记一笔储备"
-                android:textColor="@color/green_dark"
+                android:textSize="13sp"
                 app:icon="@drawable/ic_add"
-                app:iconTint="@color/green"
-                app:strokeColor="@color/green_soft"/>
+                app:iconTint="@color/green"/>
 
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/btnQuickRecipe"
-                style="@style/Widget.Material3.Button.OutlinedButton"
+                style="@style/XieButtonOutlined"
                 android:layout_width="0dp"
-                android:layout_height="wrap_content"
+                android:layout_height="46dp"
                 android:layout_marginStart="5dp"
                 android:layout_weight="1"
                 android:text="写一道菜谱"
                 android:textColor="@color/tomato_dark"
+                android:textSize="13sp"
                 app:icon="@drawable/ic_add"
                 app:iconTint="@color/tomato"
-                app:strokeColor="#FFD5CB"/>
+                app:strokeColor="@color/tomato_soft"/>
         </LinearLayout>
 
         <!-- 临期提醒 -->
@@ -389,10 +404,14 @@
 
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/btnHomeNewRecipe"
+                style="@style/XieButton"
                 android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
+                android:layout_height="44dp"
                 android:layout_marginTop="14dp"
-                android:text="新建菜谱"/>
+                android:paddingLeft="20dp"
+                android:paddingRight="20dp"
+                android:text="新建菜谱"
+                android:textSize="14sp"/>
         </LinearLayout>
 
         <TextView

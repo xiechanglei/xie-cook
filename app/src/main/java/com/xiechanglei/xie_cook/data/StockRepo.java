@@ -69,6 +69,25 @@ public class StockRepo {
         DbHelper.get(ctx).getWritableDatabase().delete("stock", "id=?", new String[]{String.valueOf(id)});
     }
 
+    /**
+     * 用掉某个批次的指定数量：只扣当前批次，扣到 0 及以下时直接删除该批次，
+     * 部分扣减仅改数量，保留购买日期和保质期不变。
+     * 返回扣减后的剩余数量（0 表示已用完并删除；-1 表示参数无效或条目不存在）。
+     */
+    public static double consume(Context ctx, long id, double qty) {
+        if (ctx == null || qty <= 0) return -1;
+        StockItem cur = get(ctx, id);
+        if (cur == null) return -1;
+        double left = cur.amount - qty;
+        if (left <= 0.0001) {
+            delete(ctx, id);
+            return 0;
+        }
+        cur.amount = left;
+        save(ctx, cur);
+        return left;
+    }
+
     public static int count(Context ctx, int kind) {
         Cursor c = DbHelper.get(ctx).getReadableDatabase().rawQuery(
                 "SELECT COUNT(*) FROM stock WHERE kind=?", new String[]{String.valueOf(kind)});

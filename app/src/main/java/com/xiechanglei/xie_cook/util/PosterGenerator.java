@@ -20,13 +20,13 @@ import java.util.List;
 public class PosterGenerator {
     private static final int W = 1080;
     private static final int PAD = 64;
-    private static final int CREAM = 0xFFFBF7F0;
-    private static final int GREEN = 0xFF2E9E6B;
-    private static final int GREEN_DARK = 0xFF1F7A50;
-    private static final int GREEN_LIGHT = 0xFFE6F4EC;
-    private static final int TEXT = 0xFF1E2A24;
-    private static final int TEXT_SUB = 0xFF4D5A52;
-    private static final int TEXT_MUTED = 0xFF8A948D;
+    private static final int CREAM = 0xFFF5F8F6;
+    private static final int GREEN = 0xFF12B76A;
+    private static final int GREEN_DARK = 0xFF065F3C;
+    private static final int GREEN_LIGHT = 0xFFD9F7E8;
+    private static final int TEXT = 0xFF12201A;
+    private static final int TEXT_SUB = 0xFF4D5E56;
+    private static final int TEXT_MUTED = 0xFF9BADA4;
 
     public static Bitmap generate(Recipe r) {
         Bitmap cover = ImageLoader.decodeFile(r.cover, 1080, 800);
@@ -45,9 +45,9 @@ public class PosterGenerator {
         if (c != null) {
             c.drawColor(CREAM);
             Paint deco = new Paint(Paint.ANTI_ALIAS_FLAG);
-            deco.setColor(0x122E9E6B);
+            deco.setColor(0x1212B76A);
             c.drawCircle(W + 40, 80, 280, deco);
-            deco.setColor(0x14FF6B4A);
+            deco.setColor(0x14FF8A3D);
             c.drawCircle(W - 40, 80, 150, deco);
         }
 
@@ -105,8 +105,8 @@ public class PosterGenerator {
         metas.add("⏱ " + r.duration + " 分钟");
         if (r.servings != null && !r.servings.isEmpty()) metas.add("👥 " + r.servings);
         if (r.difficulty != null && !r.difficulty.isEmpty()) metas.add("⭐ " + r.difficulty);
-        int[] metaBg = {GREEN_LIGHT, 0xFFFFEDE8, 0xFFFFF3E0};
-        int[] metaFg = {GREEN_DARK, 0xFFC7482C, 0xFFA86400};
+        int[] metaBg = {GREEN_LIGHT, 0xFFFFEFE3, 0xFFFEF3C7};
+        int[] metaFg = {GREEN_DARK, 0xFF7A3E12, 0xFF92400E};
         p.setTypeface(Typeface.create(Typeface.DEFAULT, Typeface.BOLD));
         p.setTextSize(26);
         float mx = x;
@@ -240,7 +240,7 @@ public class PosterGenerator {
                     num.setTextAlign(Paint.Align.CENTER);
                     c.drawText(String.valueOf(stepIndex), x + 22, y + 31, num);
                     Paint linePaint = new Paint(Paint.ANTI_ALIAS_FLAG);
-                    linePaint.setColor(0xFFE3EDE6);
+                    linePaint.setColor(0xFFDCE5E0);
                     linePaint.setStrokeWidth(3);
                     if (stepIndex < r.steps.size()) {
                         c.drawLine(x + 22, y + 50, x + 22, y + rowH + 16, linePaint);
@@ -270,14 +270,14 @@ public class PosterGenerator {
             p.setTypeface(Typeface.DEFAULT);
             p.setTextSize(28);
             p.setColor(TEXT_SUB);
-            y = drawTextCard(c, r.tips.trim(), p, contentW, x, y, 0xFFFFF3E0);
+            y = drawTextCard(c, r.tips.trim(), p, contentW, x, y, 0xFFFEF3C7);
         }
 
         // 页脚
         y += 6;
         if (c != null) {
             Paint line = new Paint();
-            line.setColor(0xFFE9E2D6);
+            line.setColor(0xFFDCE5E0);
             line.setStrokeWidth(2);
             c.drawLine(x, y, W - PAD, y, line);
         }
@@ -289,7 +289,7 @@ public class PosterGenerator {
         if (c != null) c.drawText("我的厨房", x, y + 28, p);
         p.setTextAlign(Paint.Align.RIGHT);
         p.setTypeface(Typeface.DEFAULT);
-        p.setColor(0xFF9AA69F);
+        p.setColor(0xFF9BADA4);
         if (c != null) c.drawText("认真记录每一餐", W - PAD, y + 28, p);
         y += 28 + 54;
         return y;

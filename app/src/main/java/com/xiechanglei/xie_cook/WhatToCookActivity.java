@@ -168,7 +168,7 @@ public class WhatToCookActivity extends AppCompatActivity {
                 String name = s.name == null || s.name.isEmpty() ? "食材" : s.name;
                 chip.setText((s.emoji == null ? "🥬" : s.emoji) + " " + name + " · " + DateUtil.daysLeftText(s.daysLeft()));
                 chip.setTextSize(12);
-                chip.setTextColor(0xFF1F7A50);
+                chip.setTextColor(0xFF065F3C);
                 chip.setBackgroundResource(R.drawable.bg_pill);
                 int pl = Ui.dp(this, 10), pt = Ui.dp(this, 6);
                 chip.setPadding(pl, pt, pl, pt);
