@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>《牛马人的一生》隐私政策</title>
+<style>
+  :root {
+    --bg: #f7f4ef;
+    --card: #ffffff;
+    --text: #3b332c;
+    --secondary: #6f6358;
+    --faint: #9a8f84;
+    --line: #ece4d9;
+    --accent: #c98a5b;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB",
+      "Microsoft YaHei", "Noto Sans CJK SC", "Segoe UI", Roboto, sans-serif;
+    line-height: 1.75;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 24px 16px 48px;
+  }
+  header {
+    text-align: center;
+    padding: 8px 0 20px;
+  }
+  header .emoji { font-size: 34px; line-height: 1; }
+  header h1 {
+    margin: 10px 0 6px;
+    font-size: 22px;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+  }
+  header .meta {
+    font-size: 12px;
+    color: var(--faint);
+  }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    padding: 20px 18px;
+    box-shadow: 0 2px 10px rgba(120, 100, 80, 0.05);
+  }
+  section + section {
+    margin-top: 18px;
+    padding-top: 18px;
+    border-top: 1px dashed var(--line);
+  }
+  h2 {
+    margin: 0 0 8px;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--text);
+  }
+  p {
+    margin: 0;
+    font-size: 14px;
+    color: var(--secondary);
+    text-align: justify;
+  }
+  .notice {
+    margin-top: 22px;
+    padding: 12px 14px;
+    border-radius: 12px;
+    background: #fbf3e9;
+    border: 1px solid #f0e0cc;
+    font-size: 12px;
+    color: var(--accent);
+  }
+  footer {
+    margin-top: 22px;
+    text-align: center;
+    font-size: 12px;
+    color: var(--faint);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #1c1714;
+      --card: #26201b;
+      --text: #ede5dc;
+      --secondary: #c4b8ab;
+      --faint: #8f8377;
+      --line: #3a3129;
+      --accent: #e0a273;
+    }
+    .notice { background: #2e261f; border-color: #3f342a; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="emoji">🐮</div>
+    <h1>《牛马人的一生》隐私政策</h1>
+    <div class="meta">生效日期：2026年12月30日</div>
+  </header>
+
+  <main class="card">
+    <section>
+      <h2>一、引言与适用范围</h2>
+      <p>本政策适用于《牛马人的一生》（以下简称“本应用”）。本应用是一款单机休闲游戏，不提供账号体系，不连接任何服务器；除「附近牛马」局域网互赠功能外，游戏完全离线运行。生效日期：2026年12月30日。</p>
+    </section>
+
+    <section>
+      <h2>二、我们不收集哪些信息</h2>
+      <p>本应用不收集、不上传、不共享任何个人信息，包括但不限于姓名、手机号、位置、通讯录、相册、系统设备标识符与应用列表。应用不连接任何互联网服务器，不会把你的数据发送到互联网。</p>
+    </section>
+
+    <section>
+      <h2>三、本地存储与数据删除</h2>
+      <p>游戏进度（角色属性、宠物状态、背包、日记、账本、成就、局域网互赠记录与设置）通过 Android 本地存储（SharedPreferences）以 JSON 形式保存在本机应用私有目录，其他应用无法读取。你可以在「我的 - 设置」中将存档复制到剪贴板，或重置数据，或在系统设置中清除应用数据 / 卸载本应用，所有本地数据将随之删除。我们无法访问这些数据，也无法代为恢复。</p>
+    </section>
+
+    <section>
+      <h2>四、应用权限说明</h2>
+      <p>通知权限：用于发送打卡与宠物状态的本机提醒，可随时在应用内或系统设置关闭；开机广播：用于设备重启后恢复本机提醒，不作任何其他用途；网络权限：仅用于「我的 - 附近」在同一 Wi-Fi 下的局域网 UDP 广播与设备间直连互赠，不连接互联网服务器；Wi-Fi 状态与多播权限：用于获取 Wi-Fi 状态并接收局域网广播。本应用不申请定位、相机、麦克风、通讯录、存储等权限；保存赞赏码到相册使用系统相册接口，无需额外存储权限。局域网互赠可在「我的 - 附近」随时关闭。</p>
+    </section>
+
+    <section>
+      <h2>五、第三方 SDK 与网络</h2>
+      <p>本应用未集成任何第三方 SDK（无统计分析、无崩溃上报、无推送、无广告、无支付、无登录），不加载远程图片或脚本。「附近牛马」仅在局域网内使用 UDP 广播：广播内容只包含你的游戏昵称、性别、城市、职业、等级与一个随机生成的本机游戏标识，不读取系统设备标识，也不包含位置信息；礼物数据只在同一局域网设备之间点对点传输，不经过任何服务器。</p>
+    </section>
+
+    <section>
+      <h2>六、打赏说明</h2>
+      <p>应用内赞赏入口仅展示一张静态赞赏码图片，由你自行决定是否保存到相册并在微信等应用中完成扫码打赏。赞赏完全自愿，不影响任何游戏数值、功能与体验；本应用不接入支付 SDK，不接触、不存储任何支付或账户信息。</p>
+    </section>
+
+    <section>
+      <h2>七、未成年人保护</h2>
+      <p>本应用为单机休闲娱乐产品，不含内购与广告；游戏内的社交、邂逅与派对内容均为虚拟模拟的虚拟人物，并非真实社交或交友服务。若你是未成年人，请在监护人指导下阅读本政策并合理控制游戏时间。</p>
+    </section>
+
+    <section>
+      <h2>八、政策更新机制</h2>
+      <p>如未来版本调整数据处理方式，我们会在更新前通过应用内醒目提示告知，并更新本政策生效日期；涉及信息收集范围变化的，将重新征得你的同意。</p>
+    </section>
+
+    <section>
+      <h2>九、联系我们</h2>
+      <p>如对本政策或应用有任何疑问、建议，可通过应用商店页面提供的开发者联系方式反馈。我们会在合理期限内回复。</p>
+    </section>
+  </main>
+
+  <div class="notice">本应用不收集、不上传任何个人信息，所有游戏数据仅保存在你的手机本地。</div>
+
+  <footer>《牛马人的一生》 · 隐私政策</footer>
+</div>
+</body>
+</html>
